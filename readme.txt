@@ -1,14 +1,14 @@
-=== WP Site Speed Doctor ===
+=== Patel Labs Speed Doctor ===
 Contributors: itsdarshanpatel
 Tags: performance, speed, optimization, database, site health
 Requires at least: 5.8
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free, read-only speed and health check for WordPress: PHP, caching, database bloat, images, plugins, cron and front end assets, with a score and clear fixes.
+Free, read-only WordPress speed check: PHP, caching, database, images, plugins and cron, with a score and clear fixes.
 
 == Description ==
 
