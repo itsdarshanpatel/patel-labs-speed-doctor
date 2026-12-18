@@ -1,4 +1,4 @@
-=== Patel Labs Speed Doctor ===
+=== Speedwright Speed Doctor ===
 Contributors: itsdarshanpatel
 Tags: performance, speed, optimization, database, site health
 Requires at least: 5.8

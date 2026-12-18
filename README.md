@@ -1,8 +1,8 @@
-# Patel Labs Speed Doctor
+# Speedwright Speed Doctor
 
 Free, read-only WordPress plugin that finds what is slowing a site down: server, database, content and front end.
 
-**Download:** [patel-labs-speed-doctor.zip](./patel-labs-speed-doctor.zip) (click the file, then "Download raw file"). Then in WordPress go to Plugins, Add New, Upload Plugin.
+**Download:** [speedwright-speed-doctor.zip](./speedwright-speed-doctor.zip) (click the file, then "Download raw file"). Then in WordPress go to Plugins, Add New, Upload Plugin.
 
 ## What it checks
 

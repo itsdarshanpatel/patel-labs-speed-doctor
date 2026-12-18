@@ -18,27 +18,27 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array
  */
 function dpssd_checks() {
-	$s_srv  = __( 'Server and PHP', 'patel-labs-speed-doctor' );
-	$s_db   = __( 'Database', 'patel-labs-speed-doctor' );
-	$s_cont = __( 'Content clean-up', 'patel-labs-speed-doctor' );
-	$s_plug = __( 'Plugins and cron', 'patel-labs-speed-doctor' );
-	$s_front = __( 'Front end (home page as a visitor gets it)', 'patel-labs-speed-doctor' );
+	$s_srv  = __( 'Server and PHP', 'speedwright-speed-doctor' );
+	$s_db   = __( 'Database', 'speedwright-speed-doctor' );
+	$s_cont = __( 'Content clean-up', 'speedwright-speed-doctor' );
+	$s_plug = __( 'Plugins and cron', 'speedwright-speed-doctor' );
+	$s_front = __( 'Front end (home page as a visitor gets it)', 'speedwright-speed-doctor' );
 	return array(
-		array( $s_srv, 'php', __( 'PHP version', 'patel-labs-speed-doctor' ), 'dpssd_check_php' ),
-		array( $s_srv, 'opcache', __( 'OPcache', 'patel-labs-speed-doctor' ), 'dpssd_check_opcache' ),
-		array( $s_srv, 'memory', __( 'PHP memory limit', 'patel-labs-speed-doctor' ), 'dpssd_check_memory' ),
-		array( $s_srv, 'objcache', __( 'Object cache', 'patel-labs-speed-doctor' ), 'dpssd_check_object_cache' ),
-		array( $s_srv, 'pagecache', __( 'Page cache', 'patel-labs-speed-doctor' ), 'dpssd_check_page_cache' ),
-		array( $s_db, 'autoload', __( 'Autoloaded options', 'patel-labs-speed-doctor' ), 'dpssd_check_autoload' ),
-		array( $s_db, 'dbsize', __( 'Database size and engines', 'patel-labs-speed-doctor' ), 'dpssd_check_db_size' ),
-		array( $s_db, 'transients', __( 'Expired transients', 'patel-labs-speed-doctor' ), 'dpssd_check_transients' ),
-		array( $s_cont, 'revisions', __( 'Post revisions', 'patel-labs-speed-doctor' ), 'dpssd_check_revisions' ),
-		array( $s_cont, 'trash', __( 'Auto-drafts, trash and spam', 'patel-labs-speed-doctor' ), 'dpssd_check_trash' ),
-		array( $s_cont, 'images', __( 'Large images in uploads', 'patel-labs-speed-doctor' ), 'dpssd_check_images' ),
-		array( $s_plug, 'plugins', __( 'Plugin count', 'patel-labs-speed-doctor' ), 'dpssd_check_plugins' ),
-		array( $s_plug, 'cron', __( 'Scheduled tasks (WP-Cron)', 'patel-labs-speed-doctor' ), 'dpssd_check_cron' ),
-		array( $s_front, 'front', __( 'Response time and size', 'patel-labs-speed-doctor' ), 'dpssd_check_front' ),
-		array( $s_front, 'assets', __( 'Scripts and styles by source', 'patel-labs-speed-doctor' ), 'dpssd_check_assets' ),
+		array( $s_srv, 'php', __( 'PHP version', 'speedwright-speed-doctor' ), 'dpssd_check_php' ),
+		array( $s_srv, 'opcache', __( 'OPcache', 'speedwright-speed-doctor' ), 'dpssd_check_opcache' ),
+		array( $s_srv, 'memory', __( 'PHP memory limit', 'speedwright-speed-doctor' ), 'dpssd_check_memory' ),
+		array( $s_srv, 'objcache', __( 'Object cache', 'speedwright-speed-doctor' ), 'dpssd_check_object_cache' ),
+		array( $s_srv, 'pagecache', __( 'Page cache', 'speedwright-speed-doctor' ), 'dpssd_check_page_cache' ),
+		array( $s_db, 'autoload', __( 'Autoloaded options', 'speedwright-speed-doctor' ), 'dpssd_check_autoload' ),
+		array( $s_db, 'dbsize', __( 'Database size and engines', 'speedwright-speed-doctor' ), 'dpssd_check_db_size' ),
+		array( $s_db, 'transients', __( 'Expired transients', 'speedwright-speed-doctor' ), 'dpssd_check_transients' ),
+		array( $s_cont, 'revisions', __( 'Post revisions', 'speedwright-speed-doctor' ), 'dpssd_check_revisions' ),
+		array( $s_cont, 'trash', __( 'Auto-drafts, trash and spam', 'speedwright-speed-doctor' ), 'dpssd_check_trash' ),
+		array( $s_cont, 'images', __( 'Large images in uploads', 'speedwright-speed-doctor' ), 'dpssd_check_images' ),
+		array( $s_plug, 'plugins', __( 'Plugin count', 'speedwright-speed-doctor' ), 'dpssd_check_plugins' ),
+		array( $s_plug, 'cron', __( 'Scheduled tasks (WP-Cron)', 'speedwright-speed-doctor' ), 'dpssd_check_cron' ),
+		array( $s_front, 'front', __( 'Response time and size', 'speedwright-speed-doctor' ), 'dpssd_check_front' ),
+		array( $s_front, 'assets', __( 'Scripts and styles by source', 'speedwright-speed-doctor' ), 'dpssd_check_assets' ),
 	);
 }
 
@@ -82,7 +82,7 @@ function dpssd_size( $b ) {
  * PHP version.
  */
 function dpssd_check_php() {
-	$title = __( 'PHP version', 'patel-labs-speed-doctor' );
+	$title = __( 'PHP version', 'speedwright-speed-doctor' );
 	$v     = PHP_VERSION;
 	if ( version_compare( $v, '8.1', '<' ) ) {
 		return dpssd_result(
@@ -90,36 +90,36 @@ function dpssd_check_php() {
 			'warn',
 			$title,
 			/* translators: %s: PHP version */
-			sprintf( __( 'PHP %s is old. PHP 8.2 and newer run WordPress noticeably faster.', 'patel-labs-speed-doctor' ), esc_html( $v ) ),
-			__( 'Ask your host to move the site to PHP 8.2 or newer (test on a staging copy first).', 'patel-labs-speed-doctor' ),
+			sprintf( __( 'PHP %s is old. PHP 8.2 and newer run WordPress noticeably faster.', 'speedwright-speed-doctor' ), esc_html( $v ) ),
+			__( 'Ask your host to move the site to PHP 8.2 or newer (test on a staging copy first).', 'speedwright-speed-doctor' ),
 			3
 		);
 	}
 	/* translators: %s: PHP version */
-	return dpssd_result( 'php', 'pass', $title, sprintf( __( 'PHP %s.', 'patel-labs-speed-doctor' ), esc_html( $v ) ), '', 3 );
+	return dpssd_result( 'php', 'pass', $title, sprintf( __( 'PHP %s.', 'speedwright-speed-doctor' ), esc_html( $v ) ), '', 3 );
 }
 
 /**
  * OPcache.
  */
 function dpssd_check_opcache() {
-	$title = __( 'OPcache', 'patel-labs-speed-doctor' );
+	$title = __( 'OPcache', 'speedwright-speed-doctor' );
 	$on    = function_exists( 'opcache_get_status' ) && filter_var( ini_get( 'opcache.enable' ), FILTER_VALIDATE_BOOLEAN );
 	if ( $on ) {
-		return dpssd_result( 'opcache', 'pass', $title, __( 'OPcache is enabled, so PHP files are compiled once and reused.', 'patel-labs-speed-doctor' ), '', 2 );
+		return dpssd_result( 'opcache', 'pass', $title, __( 'OPcache is enabled, so PHP files are compiled once and reused.', 'speedwright-speed-doctor' ), '', 2 );
 	}
-	return dpssd_result( 'opcache', 'warn', $title, __( 'OPcache looks disabled or unavailable.', 'patel-labs-speed-doctor' ), __( 'Ask your host to enable OPcache. It is free and often cuts PHP time by half.', 'patel-labs-speed-doctor' ), 2 );
+	return dpssd_result( 'opcache', 'warn', $title, __( 'OPcache looks disabled or unavailable.', 'speedwright-speed-doctor' ), __( 'Ask your host to enable OPcache. It is free and often cuts PHP time by half.', 'speedwright-speed-doctor' ), 2 );
 }
 
 /**
  * Memory.
  */
 function dpssd_check_memory() {
-	$title = __( 'PHP memory limit', 'patel-labs-speed-doctor' );
+	$title = __( 'PHP memory limit', 'speedwright-speed-doctor' );
 	$limit = dpssd_bytes( ini_get( 'memory_limit' ) );
 	$wp    = defined( 'WP_MEMORY_LIMIT' ) ? dpssd_bytes( WP_MEMORY_LIMIT ) : 0;
 	if ( -1 === $limit ) {
-		return dpssd_result( 'memory', 'pass', $title, __( 'No PHP memory limit is set.', 'patel-labs-speed-doctor' ), '', 1 );
+		return dpssd_result( 'memory', 'pass', $title, __( 'No PHP memory limit is set.', 'speedwright-speed-doctor' ), '', 1 );
 	}
 	if ( $limit > 0 && $limit < 128 * 1048576 ) {
 		return dpssd_result(
@@ -127,8 +127,8 @@ function dpssd_check_memory() {
 			'warn',
 			$title,
 			/* translators: %s: memory size */
-			sprintf( __( 'The PHP memory limit is %s, which is low for modern sites.', 'patel-labs-speed-doctor' ), esc_html( dpssd_size( $limit ) ) ),
-			__( 'Raise <code>memory_limit</code> to 256M in your hosting panel, or add <code>define( \'WP_MEMORY_LIMIT\', \'256M\' );</code> to <code>wp-config.php</code>.', 'patel-labs-speed-doctor' ),
+			sprintf( __( 'The PHP memory limit is %s, which is low for modern sites.', 'speedwright-speed-doctor' ), esc_html( dpssd_size( $limit ) ) ),
+			__( 'Raise <code>memory_limit</code> to 256M in your hosting panel, or add <code>define( \'WP_MEMORY_LIMIT\', \'256M\' );</code> to <code>wp-config.php</code>.', 'speedwright-speed-doctor' ),
 			1
 		);
 	}
@@ -137,7 +137,7 @@ function dpssd_check_memory() {
 		'pass',
 		$title,
 		/* translators: 1: PHP limit, 2: WordPress limit */
-		sprintf( __( 'PHP limit %1$s, WordPress limit %2$s.', 'patel-labs-speed-doctor' ), esc_html( dpssd_size( $limit ) ), esc_html( dpssd_size( $wp ) ) ),
+		sprintf( __( 'PHP limit %1$s, WordPress limit %2$s.', 'speedwright-speed-doctor' ), esc_html( dpssd_size( $limit ) ), esc_html( dpssd_size( $wp ) ) ),
 		'',
 		1
 	);
@@ -147,23 +147,23 @@ function dpssd_check_memory() {
  * Object cache.
  */
 function dpssd_check_object_cache() {
-	$title = __( 'Object cache', 'patel-labs-speed-doctor' );
+	$title = __( 'Object cache', 'speedwright-speed-doctor' );
 	if ( wp_using_ext_object_cache() ) {
-		return dpssd_result( 'objcache', 'pass', $title, __( 'A persistent object cache (for example Redis or Memcached) is active.', 'patel-labs-speed-doctor' ), '', 1 );
+		return dpssd_result( 'objcache', 'pass', $title, __( 'A persistent object cache (for example Redis or Memcached) is active.', 'speedwright-speed-doctor' ), '', 1 );
 	}
-	return dpssd_result( 'objcache', 'info', $title, __( 'No persistent object cache. Small brochure sites do not need one; stores, membership sites and busy blogs benefit from Redis or Memcached.', 'patel-labs-speed-doctor' ) );
+	return dpssd_result( 'objcache', 'info', $title, __( 'No persistent object cache. Small brochure sites do not need one; stores, membership sites and busy blogs benefit from Redis or Memcached.', 'speedwright-speed-doctor' ) );
 }
 
 /**
  * Page cache.
  */
 function dpssd_check_page_cache() {
-	$title = __( 'Page cache', 'patel-labs-speed-doctor' );
+	$title = __( 'Page cache', 'speedwright-speed-doctor' );
 	$has   = ( defined( 'WP_CACHE' ) && WP_CACHE ) || file_exists( WP_CONTENT_DIR . '/advanced-cache.php' );
 	if ( $has ) {
-		return dpssd_result( 'pagecache', 'pass', $title, __( 'A page caching layer is configured on this site.', 'patel-labs-speed-doctor' ), '', 3 );
+		return dpssd_result( 'pagecache', 'pass', $title, __( 'A page caching layer is configured on this site.', 'speedwright-speed-doctor' ), '', 3 );
 	}
-	return dpssd_result( 'pagecache', 'warn', $title, __( 'No page cache detected inside WordPress. Your host or CDN may still cache pages; the live check below shows cache headers.', 'patel-labs-speed-doctor' ), __( 'Enable server-level caching in your hosting panel (LiteSpeed, Nginx FastCGI) or use one caching plugin. Page caching is the biggest single speed gain for most sites.', 'patel-labs-speed-doctor' ), 3 );
+	return dpssd_result( 'pagecache', 'warn', $title, __( 'No page cache detected inside WordPress. Your host or CDN may still cache pages; the live check below shows cache headers.', 'speedwright-speed-doctor' ), __( 'Enable server-level caching in your hosting panel (LiteSpeed, Nginx FastCGI) or use one caching plugin. Page caching is the biggest single speed gain for most sites.', 'speedwright-speed-doctor' ), 3 );
 }
 
 /**
@@ -171,7 +171,7 @@ function dpssd_check_page_cache() {
  */
 function dpssd_check_autoload() {
 	global $wpdb;
-	$title = __( 'Autoloaded options', 'patel-labs-speed-doctor' );
+	$title = __( 'Autoloaded options', 'speedwright-speed-doctor' );
 	$total = (int) $wpdb->get_var( "SELECT SUM(LENGTH(option_value)) FROM {$wpdb->options} WHERE autoload IN ('yes','on','auto-on','auto')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$top   = $wpdb->get_results( "SELECT option_name, LENGTH(option_value) AS size FROM {$wpdb->options} WHERE autoload IN ('yes','on','auto-on','auto') ORDER BY size DESC LIMIT 5" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$list  = array();
@@ -182,17 +182,17 @@ function dpssd_check_autoload() {
 	}
 	$detail = sprintf(
 		/* translators: %s: size */
-		__( 'Loaded on every request: %s.', 'patel-labs-speed-doctor' ),
+		__( 'Loaded on every request: %s.', 'speedwright-speed-doctor' ),
 		esc_html( dpssd_size( $total ) )
 	);
 	if ( $list ) {
 		$detail .= ' ' . sprintf(
 			/* translators: %s: list of option names */
-			__( 'Largest: %s', 'patel-labs-speed-doctor' ),
+			__( 'Largest: %s', 'speedwright-speed-doctor' ),
 			implode( ', ', $list )
 		);
 	}
-	$fix = __( 'Find which plugin owns the biggest options and ask its support to stop autoloading them, or remove the plugin if you no longer use it. Never delete options you do not recognise without a backup.', 'patel-labs-speed-doctor' );
+	$fix = __( 'Find which plugin owns the biggest options and ask its support to stop autoloading them, or remove the plugin if you no longer use it. Never delete options you do not recognise without a backup.', 'speedwright-speed-doctor' );
 	if ( $total > 3 * 1048576 ) {
 		return dpssd_result( 'autoload', 'fail', $title, $detail, $fix, 3 );
 	}
@@ -207,7 +207,7 @@ function dpssd_check_autoload() {
  */
 function dpssd_check_db_size() {
 	global $wpdb;
-	$title = __( 'Database size and engines', 'patel-labs-speed-doctor' );
+	$title = __( 'Database size and engines', 'speedwright-speed-doctor' );
 	$rows  = $wpdb->get_results(
 		$wpdb->prepare(
 			'SELECT table_name AS name, engine, (data_length + index_length) AS size FROM information_schema.TABLES WHERE table_schema = %s AND table_name LIKE %s',
@@ -216,7 +216,7 @@ function dpssd_check_db_size() {
 		)
 	); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	if ( empty( $rows ) ) {
-		return dpssd_result( 'dbsize', 'info', $title, __( 'Table sizes are not available on this database server.', 'patel-labs-speed-doctor' ) );
+		return dpssd_result( 'dbsize', 'info', $title, __( 'Table sizes are not available on this database server.', 'speedwright-speed-doctor' ) );
 	}
 	$total = 0;
 	$old   = array();
@@ -238,7 +238,7 @@ function dpssd_check_db_size() {
 	}
 	$detail = sprintf(
 		/* translators: 1: total size, 2: biggest tables */
-		__( 'WordPress tables use %1$s. Biggest: %2$s.', 'patel-labs-speed-doctor' ),
+		__( 'WordPress tables use %1$s. Biggest: %2$s.', 'speedwright-speed-doctor' ),
 		esc_html( dpssd_size( $total ) ),
 		implode( ', ', $top )
 	);
@@ -249,10 +249,10 @@ function dpssd_check_db_size() {
 			$title,
 			$detail . ' ' . sprintf(
 				/* translators: %d: number of tables */
-				__( '%d table(s) still use the old MyISAM engine.', 'patel-labs-speed-doctor' ),
+				__( '%d table(s) still use the old MyISAM engine.', 'speedwright-speed-doctor' ),
 				count( $old )
 			),
-			__( 'Ask your host to convert MyISAM tables to InnoDB. It is faster and safer under load.', 'patel-labs-speed-doctor' ),
+			__( 'Ask your host to convert MyISAM tables to InnoDB. It is faster and safer under load.', 'speedwright-speed-doctor' ),
 			2
 		);
 	}
@@ -264,9 +264,9 @@ function dpssd_check_db_size() {
  */
 function dpssd_check_transients() {
 	global $wpdb;
-	$title = __( 'Expired transients', 'patel-labs-speed-doctor' );
+	$title = __( 'Expired transients', 'speedwright-speed-doctor' );
 	if ( wp_using_ext_object_cache() ) {
-		return dpssd_result( 'transients', 'pass', $title, __( 'Transients live in the object cache, not the database.', 'patel-labs-speed-doctor' ), '', 1 );
+		return dpssd_result( 'transients', 'pass', $title, __( 'Transients live in the object cache, not the database.', 'speedwright-speed-doctor' ), '', 1 );
 	}
 	$now     = time();
 	$expired = (int) $wpdb->get_var(
@@ -282,13 +282,13 @@ function dpssd_check_transients() {
 			'warn',
 			$title,
 			/* translators: %d: number */
-			sprintf( __( '%d expired transients are still stored.', 'patel-labs-speed-doctor' ), $expired ),
-			__( 'WordPress normally removes them on its own. A tool like WP-CLI (<code>wp transient delete --expired</code>) clears them in one step.', 'patel-labs-speed-doctor' ),
+			sprintf( __( '%d expired transients are still stored.', 'speedwright-speed-doctor' ), $expired ),
+			__( 'WordPress normally removes them on its own. A tool like WP-CLI (<code>wp transient delete --expired</code>) clears them in one step.', 'speedwright-speed-doctor' ),
 			1
 		);
 	}
 	/* translators: %d: number */
-	return dpssd_result( 'transients', 'pass', $title, sprintf( __( '%d expired transients.', 'patel-labs-speed-doctor' ), $expired ), '', 1 );
+	return dpssd_result( 'transients', 'pass', $title, sprintf( __( '%d expired transients.', 'speedwright-speed-doctor' ), $expired ), '', 1 );
 }
 
 /**
@@ -296,14 +296,14 @@ function dpssd_check_transients() {
  */
 function dpssd_check_revisions() {
 	global $wpdb;
-	$title = __( 'Post revisions', 'patel-labs-speed-doctor' );
+	$title = __( 'Post revisions', 'speedwright-speed-doctor' );
 	$n     = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$posts = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','auto-draft','nav_menu_item','customize_changeset','oembed_cache') AND post_status = 'publish'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$cap   = defined( 'WP_POST_REVISIONS' ) ? WP_POST_REVISIONS : true;
-	$limit = ( true === $cap ) ? __( 'unlimited', 'patel-labs-speed-doctor' ) : ( ( false === $cap || 0 === $cap ) ? __( 'off', 'patel-labs-speed-doctor' ) : (string) (int) $cap );
+	$limit = ( true === $cap ) ? __( 'unlimited', 'speedwright-speed-doctor' ) : ( ( false === $cap || 0 === $cap ) ? __( 'off', 'speedwright-speed-doctor' ) : (string) (int) $cap );
 	$detail = sprintf(
 		/* translators: 1: revisions, 2: published items, 3: revision limit */
-		__( '%1$d revisions for %2$d published items. Revision limit: %3$s.', 'patel-labs-speed-doctor' ),
+		__( '%1$d revisions for %2$d published items. Revision limit: %3$s.', 'speedwright-speed-doctor' ),
 		$n,
 		$posts,
 		esc_html( $limit )
@@ -314,7 +314,7 @@ function dpssd_check_revisions() {
 			'warn',
 			$title,
 			$detail,
-			__( 'Limit stored revisions with <code>define( \'WP_POST_REVISIONS\', 10 );</code> in <code>wp-config.php</code> and clean old ones with WP-CLI (<code>wp post delete $(wp post list --post_type=revision --format=ids)</code>) after taking a backup.', 'patel-labs-speed-doctor' ),
+			__( 'Limit stored revisions with <code>define( \'WP_POST_REVISIONS\', 10 );</code> in <code>wp-config.php</code> and clean old ones with WP-CLI (<code>wp post delete $(wp post list --post_type=revision --format=ids)</code>) after taking a backup.', 'speedwright-speed-doctor' ),
 			1
 		);
 	}
@@ -326,19 +326,19 @@ function dpssd_check_revisions() {
  */
 function dpssd_check_trash() {
 	global $wpdb;
-	$title = __( 'Auto-drafts, trash and spam', 'patel-labs-speed-doctor' );
+	$title = __( 'Auto-drafts, trash and spam', 'speedwright-speed-doctor' );
 	$auto  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'auto-draft'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$trash = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'trash'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$spam  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = 'spam'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$detail = sprintf(
 		/* translators: 1: auto-drafts, 2: trashed items, 3: spam comments */
-		__( '%1$d auto-drafts, %2$d trashed items, %3$d spam comments.', 'patel-labs-speed-doctor' ),
+		__( '%1$d auto-drafts, %2$d trashed items, %3$d spam comments.', 'speedwright-speed-doctor' ),
 		$auto,
 		$trash,
 		$spam
 	);
 	if ( $auto + $trash + $spam > 1000 ) {
-		return dpssd_result( 'trash', 'warn', $title, $detail, __( 'Empty the trash and the spam folder from the dashboard. WordPress empties trash after 30 days when <code>EMPTY_TRASH_DAYS</code> is not zero.', 'patel-labs-speed-doctor' ), 1 );
+		return dpssd_result( 'trash', 'warn', $title, $detail, __( 'Empty the trash and the spam folder from the dashboard. WordPress empties trash after 30 days when <code>EMPTY_TRASH_DAYS</code> is not zero.', 'speedwright-speed-doctor' ), 1 );
 	}
 	return dpssd_result( 'trash', 'pass', $title, $detail, '', 1 );
 }
@@ -347,11 +347,11 @@ function dpssd_check_trash() {
  * Large images.
  */
 function dpssd_check_images() {
-	$title = __( 'Large images in uploads', 'patel-labs-speed-doctor' );
+	$title = __( 'Large images in uploads', 'speedwright-speed-doctor' );
 	$up    = wp_get_upload_dir();
 	$base  = isset( $up['basedir'] ) ? $up['basedir'] : '';
 	if ( '' === $base || ! is_dir( $base ) ) {
-		return dpssd_result( 'images', 'info', $title, __( 'The uploads folder could not be read.', 'patel-labs-speed-doctor' ) );
+		return dpssd_result( 'images', 'info', $title, __( 'The uploads folder could not be read.', 'speedwright-speed-doctor' ) );
 	}
 	$big     = array();
 	$legacy  = 0;
@@ -380,7 +380,7 @@ function dpssd_check_images() {
 			}
 		}
 	} catch ( \Throwable $e ) {
-		return dpssd_result( 'images', 'info', $title, __( 'The uploads folder could not be fully scanned.', 'patel-labs-speed-doctor' ) );
+		return dpssd_result( 'images', 'info', $title, __( 'The uploads folder could not be fully scanned.', 'speedwright-speed-doctor' ) );
 	}
 	arsort( $big );
 	$names = array();
@@ -389,7 +389,7 @@ function dpssd_check_images() {
 	}
 	$detail = sprintf(
 		/* translators: 1: large images, 2: JPEG/PNG count, 3: WebP/AVIF count */
-		__( '%1$d original image(s) are over 800 KB. Originals: %2$d JPEG/PNG, %3$d WebP/AVIF.', 'patel-labs-speed-doctor' ),
+		__( '%1$d original image(s) are over 800 KB. Originals: %2$d JPEG/PNG, %3$d WebP/AVIF.', 'speedwright-speed-doctor' ),
 		count( $big ),
 		$legacy,
 		$modern
@@ -397,11 +397,11 @@ function dpssd_check_images() {
 	if ( $names ) {
 		$detail .= ' ' . sprintf(
 			/* translators: %s: file list */
-			__( 'Largest: %s', 'patel-labs-speed-doctor' ),
+			__( 'Largest: %s', 'speedwright-speed-doctor' ),
 			implode( ', ', $names )
 		);
 	}
-	$fix = __( 'Compress and resize large images before upload (about 1600 px wide is enough for most layouts) and serve WebP or AVIF. WordPress can create WebP automatically for new uploads.', 'patel-labs-speed-doctor' );
+	$fix = __( 'Compress and resize large images before upload (about 1600 px wide is enough for most layouts) and serve WebP or AVIF. WordPress can create WebP automatically for new uploads.', 'speedwright-speed-doctor' );
 	if ( count( $big ) > 25 ) {
 		return dpssd_result( 'images', 'warn', $title, $detail, $fix, 2 );
 	}
@@ -412,7 +412,7 @@ function dpssd_check_images() {
  * Plugins.
  */
 function dpssd_check_plugins() {
-	$title  = __( 'Plugin count', 'patel-labs-speed-doctor' );
+	$title  = __( 'Plugin count', 'speedwright-speed-doctor' );
 	$active = (array) get_option( 'active_plugins', array() );
 	$n      = count( $active );
 	if ( is_multisite() ) {
@@ -420,11 +420,11 @@ function dpssd_check_plugins() {
 	}
 	$detail = sprintf(
 		/* translators: %d: number of active plugins */
-		__( '%d active plugin(s).', 'patel-labs-speed-doctor' ),
+		__( '%d active plugin(s).', 'speedwright-speed-doctor' ),
 		$n
 	);
 	if ( $n > 35 ) {
-		return dpssd_result( 'plugins', 'warn', $title, $detail, __( 'The count matters less than what each plugin does, but every plugin adds PHP work. Remove plugins that duplicate features or that you no longer use.', 'patel-labs-speed-doctor' ), 2 );
+		return dpssd_result( 'plugins', 'warn', $title, $detail, __( 'The count matters less than what each plugin does, but every plugin adds PHP work. Remove plugins that duplicate features or that you no longer use.', 'speedwright-speed-doctor' ), 2 );
 	}
 	return dpssd_result( 'plugins', 'pass', $title, $detail, '', 2 );
 }
@@ -433,7 +433,7 @@ function dpssd_check_plugins() {
  * Cron.
  */
 function dpssd_check_cron() {
-	$title = __( 'Scheduled tasks (WP-Cron)', 'patel-labs-speed-doctor' );
+	$title = __( 'Scheduled tasks (WP-Cron)', 'speedwright-speed-doctor' );
 	$cron  = _get_cron_array();
 	$total = 0;
 	$late  = 0;
@@ -454,15 +454,15 @@ function dpssd_check_cron() {
 	}
 	$detail = sprintf(
 		/* translators: 1: total scheduled events, 2: late events */
-		__( '%1$d scheduled event(s); %2$d overdue by more than an hour.', 'patel-labs-speed-doctor' ),
+		__( '%1$d scheduled event(s); %2$d overdue by more than an hour.', 'speedwright-speed-doctor' ),
 		$total,
 		$late
 	);
 	if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-		$detail .= ' ' . __( 'WP-Cron is disabled in wp-config.php, so a real server cron must call wp-cron.php.', 'patel-labs-speed-doctor' );
+		$detail .= ' ' . __( 'WP-Cron is disabled in wp-config.php, so a real server cron must call wp-cron.php.', 'speedwright-speed-doctor' );
 	}
 	if ( $late > 10 ) {
-		return dpssd_result( 'cron', 'warn', $title, $detail, __( 'Overdue events usually mean WP-Cron is not being triggered. Set up a server cron job that calls <code>wp-cron.php</code> every 5 minutes and add <code>define( \'DISABLE_WP_CRON\', true );</code>.', 'patel-labs-speed-doctor' ), 2 );
+		return dpssd_result( 'cron', 'warn', $title, $detail, __( 'Overdue events usually mean WP-Cron is not being triggered. Set up a server cron job that calls <code>wp-cron.php</code> every 5 minutes and add <code>define( \'DISABLE_WP_CRON\', true );</code>.', 'speedwright-speed-doctor' ), 2 );
 	}
 	return dpssd_result( 'cron', 'pass', $title, $detail, '', 2 );
 }
@@ -487,10 +487,10 @@ function dpssd_home() {
  * Front end timing and headers.
  */
 function dpssd_check_front() {
-	$title = __( 'Response time and size', 'patel-labs-speed-doctor' );
+	$title = __( 'Response time and size', 'speedwright-speed-doctor' );
 	list( $res, $ms ) = dpssd_home();
 	if ( is_wp_error( $res ) ) {
-		return dpssd_result( 'front', 'info', $title, __( 'The home page could not be requested from the server, so front end checks were skipped.', 'patel-labs-speed-doctor' ) );
+		return dpssd_result( 'front', 'info', $title, __( 'The home page could not be requested from the server, so front end checks were skipped.', 'speedwright-speed-doctor' ) );
 	}
 	$h       = wp_remote_retrieve_headers( $res );
 	$body    = (string) wp_remote_retrieve_body( $res );
@@ -502,37 +502,37 @@ function dpssd_check_front() {
 	$status  = 'pass';
 	if ( $ms > 1500 ) {
 		$status  = 'fail';
-		$notes[] = __( 'The page took longer than 1.5 seconds to build (measured from the server itself, so real visitors wait longer).', 'patel-labs-speed-doctor' );
+		$notes[] = __( 'The page took longer than 1.5 seconds to build (measured from the server itself, so real visitors wait longer).', 'speedwright-speed-doctor' );
 	} elseif ( $ms > 800 ) {
 		$status  = 'warn';
-		$notes[] = __( 'The page took longer than 0.8 seconds to build.', 'patel-labs-speed-doctor' );
+		$notes[] = __( 'The page took longer than 0.8 seconds to build.', 'speedwright-speed-doctor' );
 	}
 	if ( '' === $enc && $bytes > 20000 ) {
 		if ( 'pass' === $status ) {
 			$status = 'warn';
 		}
-		$notes[] = __( 'Text compression (gzip or Brotli) was not detected on the response.', 'patel-labs-speed-doctor' );
+		$notes[] = __( 'Text compression (gzip or Brotli) was not detected on the response.', 'speedwright-speed-doctor' );
 	}
 	$detail = sprintf(
 		/* translators: 1: milliseconds, 2: HTML size, 3: compression, 4: cache note */
-		__( 'Time: %1$d ms. HTML: %2$s. Compression: %3$s. Cache header seen: %4$s.', 'patel-labs-speed-doctor' ),
+		__( 'Time: %1$d ms. HTML: %2$s. Compression: %3$s. Cache header seen: %4$s.', 'speedwright-speed-doctor' ),
 		$ms,
 		esc_html( dpssd_size( $bytes ) ),
-		'' !== $enc ? esc_html( $enc ) : __( 'none detected', 'patel-labs-speed-doctor' ),
-		$cached ? __( 'yes', 'patel-labs-speed-doctor' ) : __( 'no', 'patel-labs-speed-doctor' )
+		'' !== $enc ? esc_html( $enc ) : __( 'none detected', 'speedwright-speed-doctor' ),
+		$cached ? __( 'yes', 'speedwright-speed-doctor' ) : __( 'no', 'speedwright-speed-doctor' )
 	);
 	if ( ! empty( $notes ) ) {
 		$detail .= ' ' . esc_html( implode( ' ', $notes ) );
 	}
 	if ( '' !== $cc && false !== stripos( $cc, 'no-store' ) ) {
-		$detail .= ' ' . esc_html__( 'The page sends Cache-Control: no-store, so it cannot be cached by browsers or CDNs.', 'patel-labs-speed-doctor' );
+		$detail .= ' ' . esc_html__( 'The page sends Cache-Control: no-store, so it cannot be cached by browsers or CDNs.', 'speedwright-speed-doctor' );
 	}
 	return dpssd_result(
 		'front',
 		$status,
 		$title,
 		$detail,
-		__( 'Turn on page caching, enable compression (gzip or Brotli) at the server, and check slow plugins. Repeat the scan after each change.', 'patel-labs-speed-doctor' ),
+		__( 'Turn on page caching, enable compression (gzip or Brotli) at the server, and check slow plugins. Repeat the scan after each change.', 'speedwright-speed-doctor' ),
 		3
 	);
 }
@@ -541,14 +541,14 @@ function dpssd_check_front() {
  * Assets grouped by source.
  */
 function dpssd_check_assets() {
-	$title = __( 'Scripts and styles by source', 'patel-labs-speed-doctor' );
+	$title = __( 'Scripts and styles by source', 'speedwright-speed-doctor' );
 	list( $res ) = dpssd_home();
 	if ( is_wp_error( $res ) ) {
-		return dpssd_result( 'assets', 'info', $title, __( 'The home page could not be requested from the server.', 'patel-labs-speed-doctor' ) );
+		return dpssd_result( 'assets', 'info', $title, __( 'The home page could not be requested from the server.', 'speedwright-speed-doctor' ) );
 	}
 	$html = (string) wp_remote_retrieve_body( $res );
 	if ( '' === $html ) {
-		return dpssd_result( 'assets', 'info', $title, __( 'The home page returned no content.', 'patel-labs-speed-doctor' ) );
+		return dpssd_result( 'assets', 'info', $title, __( 'The home page returned no content.', 'speedwright-speed-doctor' ) );
 	}
 	$urls = array();
 	if ( preg_match_all( '#<script[^>]+src=["\']([^"\']+)["\']#i', $html, $m ) ) {
@@ -595,16 +595,16 @@ function dpssd_check_assets() {
 	$total  = $js + $css;
 	$detail = sprintf(
 		/* translators: 1: script count, 2: stylesheet count, 3: sources list */
-		__( '%1$d script files and %2$d stylesheets load on the home page. Sources: %3$s', 'patel-labs-speed-doctor' ),
+		__( '%1$d script files and %2$d stylesheets load on the home page. Sources: %3$s', 'speedwright-speed-doctor' ),
 		$js,
 		$css,
-		$parts ? implode( ', ', $parts ) : __( 'none found', 'patel-labs-speed-doctor' )
+		$parts ? implode( ', ', $parts ) : __( 'none found', 'speedwright-speed-doctor' )
 	);
 	if ( $total > 60 ) {
-		return dpssd_result( 'assets', 'fail', $title, $detail, __( 'Load plugin CSS and JavaScript only on pages that need them (an asset manager plugin or a few lines of <code>wp_dequeue_script</code> do this), and combine or remove what you do not use.', 'patel-labs-speed-doctor' ), 3 );
+		return dpssd_result( 'assets', 'fail', $title, $detail, __( 'Load plugin CSS and JavaScript only on pages that need them (an asset manager plugin or a few lines of <code>wp_dequeue_script</code> do this), and combine or remove what you do not use.', 'speedwright-speed-doctor' ), 3 );
 	}
 	if ( $total > 30 ) {
-		return dpssd_result( 'assets', 'warn', $title, $detail, __( 'Look at the plugins with the most files and load their assets only where they are needed.', 'patel-labs-speed-doctor' ), 3 );
+		return dpssd_result( 'assets', 'warn', $title, $detail, __( 'Look at the plugins with the most files and load their assets only where they are needed.', 'speedwright-speed-doctor' ), 3 );
 	}
 	return dpssd_result( 'assets', 'pass', $title, $detail, '', 3 );
 }
